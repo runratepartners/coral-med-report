@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Coral Med: Edvak Summary</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap">
+<style>
+:root{
+  --canvas:#e9ebec; --paper:#ffffff; --soft:#f7f4ef; --soft2:#f2efe9;
+  --ink:#3d4a57; --muted:#6b7784; --kicker:#8aa2ad;
+  --gold:#c0a882; --line:#e4ded3; --pale:#e7dfd1;
+  --good:#4f7a5f; --goodbg:#e8f0ea; --warn:#9a6b1f; --warnbg:#f6eedd; --bad:#9b4b3a; --badbg:#f6e4df;
+  --serif:Georgia,"Times New Roman",serif;
+  --sans:Inter,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;
+}
+@media (prefers-color-scheme: dark){:root{
+  --canvas:#1d232a; --paper:#262e36; --soft:#2d353e; --soft2:#313a44;
+  --ink:#eef0f2; --muted:#aeb7c0; --kicker:#9fb6c0;
+  --gold:#cdb48c; --line:#3a444f; --pale:#4a5560;
+  --good:#8fc0a0; --goodbg:#2b3a31; --warn:#e2b86a; --warnbg:#3d3424; --bad:#e49a87; --badbg:#3d2b27;
+  color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--canvas);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.6}
+.wrap{max-width:880px;margin:0 auto;padding:32px 16px 56px}
+.sheet{background:var(--paper);border-radius:6px;overflow:hidden}
+section{padding:38px clamp(20px,5vw,56px);border-top:1px solid var(--line)}
+h1,h2,h3{font-family:var(--serif);font-weight:400;text-wrap:balance;margin:0}
+h1{font-size:clamp(28px,5vw,38px);line-height:1.15}
+h2{font-size:clamp(22px,3.4vw,28px);line-height:1.2;margin-bottom:6px}
+p{margin:0;max-width:64ch}
+.kicker{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--kicker);font-weight:600;margin-bottom:10px}
+.lede{color:var(--muted);margin-top:8px}
+.mast{background:var(--soft);border-top:0}
+.brandrow{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:30px}
+.wordmark{font-family:var(--serif);font-size:22px}.wordmark span{color:var(--gold)}
+.meta{font-size:13px;color:var(--muted)}
+.score{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:26px}
+@media (max-width:680px){.score{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.sc{background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:14px 16px;min-width:0}
+.sc .lbl{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--kicker);font-weight:600}
+.sc .ba{display:flex;align-items:baseline;gap:8px;margin-top:6px;flex-wrap:wrap}
+.sc .was{font-size:15px;color:var(--muted)}
+.sc .arrow{color:var(--gold)}
+.sc .now{font-family:var(--serif);font-size:28px;line-height:1.1;font-variant-numeric:tabular-nums}
+.sc small{display:block;font-size:12.5px;color:var(--muted);margin-top:4px;line-height:1.4}
+.wins{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:10px}
+.wins li{display:grid;grid-template-columns:20px 1fr;gap:10px;font-size:15.5px}
+.wins li::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--gold);margin-top:9px}
+.tblwrap{overflow-x:auto;margin-top:18px}
+table.mom{width:100%;border-collapse:collapse;font-size:15px;min-width:460px}
+table.mom th,table.mom td{padding:9px 6px;text-align:right;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
+table.mom th{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--kicker);font-weight:600}
+table.mom th:first-child,table.mom td:first-child{text-align:left}
+table.mom td.hi{font-weight:600}
+.up{color:var(--good);font-weight:600}.down{color:var(--bad);font-weight:600}
+.call{margin-top:18px;border-left:3px solid var(--gold);padding:4px 0 4px 14px;font-size:15px;max-width:68ch}
+.note{font-size:13px;color:var(--muted);margin-top:10px}
+.bars{display:grid;gap:9px;margin-top:16px}
+.br{display:grid;grid-template-columns:110px 1fr 40px;gap:10px;align-items:center;font-size:14px}
+.br .track{height:14px;background:var(--pale);border-radius:3px;overflow:hidden}
+.br .fill{height:100%;background:var(--ink)}
+.br .fill.gold{background:var(--gold)}
+.br .v{font-variant-numeric:tabular-nums;color:var(--muted);text-align:right}
+.chip{display:inline-block;font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;padding:3px 8px;border-radius:4px}
+.chip.good{background:var(--goodbg);color:var(--good)}.chip.warn{background:var(--warnbg);color:var(--warn)}
+.done{list-style:none;margin:16px 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:8px 24px}
+.done li{display:grid;grid-template-columns:20px 1fr;gap:8px;font-size:15px}
+.done li::before{content:"✓";color:var(--good);font-weight:700}
+@media (max-width:600px){.done{grid-template-columns:1fr}}
+.task{display:grid;grid-template-columns:110px 1fr;gap:14px;padding:11px 0;border-bottom:1px solid var(--line);font-size:15px;align-items:start}
+.task:last-child{border-bottom:0}
+.task .chip{justify-self:start;margin-top:2px}
+@media (max-width:520px){.task{grid-template-columns:1fr;gap:4px}}
+.sign{margin-top:28px;font-size:15px;color:var(--muted)}.sign strong{color:var(--ink);font-weight:600}
+.foot{text-align:center;font-size:12px;color:var(--muted);margin-top:18px}
+@media print{body{background:#fff}.wrap{padding:0}section{break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="sheet">
+
+<section class="mast">
+  <div class="brandrow">
+    <div class="wordmark">Coral Med <span>Primary Care</span></div>
+    <div class="meta">Edvak Summary · Prepared for Dr. Ameer Moussa</div>
+  </div>
+  <div class="kicker">After the demo and Dee's written recap</div>
+  <h1>Edvak looks like a real step up. Get two answers in writing before you sign.</h1>
+  <p class="lede">What they confirmed, what's still a promise, and what it costs.</p>
+  <div class="score">
+    <div class="sc"><div class="lbl">Monthly, before billing</div><div class="ba"><span class="now">$719</span></div><small>$599 software + $120 clearinghouse</small></div>
+    <div class="sc"><div class="lbl">Billing team (optional)</div><div class="ba"><span class="now">2.9%</span></div><small>Of insurance payments collected. Not copays</small></div>
+    <div class="sc"><div class="lbl">Contract</div><div class="ba"><span class="now">12 mo</span></div><small>60-day notice. No early out mentioned</small></div>
+  </div>
+</section>
+
+<section>
+  <div class="kicker">The good</div>
+  <h2>What they confirmed in writing</h2>
+  <ul class="done">
+    <li>Keeps your RingCentral. Calls, texts and faxes show up on the patient chart</li>
+    <li>AI scribe that fills your templates. You review before signing</li>
+    <li>Reminders, confirmations and two-way texting built in</li>
+    <li>Mass email included</li>
+    <li>Billing: claims, denials, eligibility, payment posting and dashboards</li>
+    <li>Free data move from Office Ally and your Google Drive files</li>
+    <li>Unlimited staff users and remote training included</li>
+    <li>Open API, so we can build your reports and follow-ups on top</li>
+    <li>"How did you hear about us" dropdown on every patient</li>
+    <li>Billing team says it collects 98.66% (their number)</li>
+  </ul>
+</section>
+
+<section>
+  <div class="kicker">Still open</div>
+  <h2>What we need before you sign</h2>
+  <div>
+    <div class="task"><span class="chip warn">Must have</span><span><strong>Regal and ADOC billing.</strong> The recap doesn't say how Regal claims and encounters work through their clearinghouse, or whether Office Ally goes away completely. This is the big one.</span></div>
+    <div class="task"><span class="chip warn">Must have</span><span><strong>Total cost in writing.</strong> Mass texting is an extra fee, and the AI receptionist and card processing (Zift) have no price yet. The real monthly number is $719 plus those.</span></div>
+    <div class="task"><span class="chip warn">Ask for</span><span><strong>An early out.</strong> 12 months with no exit. Ask for one if go-live slips past 90 days or something shown doesn't work.</span></div>
+    <div class="task"><span class="chip warn">Ask for</span><span><strong>Two references.</strong> California primary care practices on Edvak that bill an IPA like Regal.</span></div>
+    <div class="task"><span class="chip good">Later</span><span><strong>AI patient outreach</strong> (finds patients due for a visit and reaches out) isn't out yet. Targeted for end of December. Don't count it until it's shown.</span></div>
+    <div class="task"><span class="chip good">Later</span><span>Email limits, go-live timeline, and WAVE / RadNet imaging (separate proposal).</span></div>
+  </div>
+</section>
+
+<section>
+  <div class="kicker">Our recommendation</div>
+  <h2>Promising. Don't sign until Regal billing is answered in writing.</h2>
+  <p class="call">The price fits and it keeps your phones. It also does most of what you asked for, and the open API means we can build on top of it. The risk is billing. If Regal claims don't flow cleanly, you end up entering everything twice, which is what you're trying to leave behind. We'll send Dee the open questions so you have it all in one email before deciding.</p>
+  <p class="sign">Danny &amp; Josh, RunRate Partners</p>
+</section>
+
+</div>
+<p class="foot">No patient information is used in this summary.</p>
+</div>
+</body>
+</html>
