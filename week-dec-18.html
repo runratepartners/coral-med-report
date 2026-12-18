@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Coral Med Weekly Report, Week of Dec 14</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap">
+<style>
+:root{
+  --canvas:#e9ebec; --paper:#ffffff; --soft:#f7f4ef; --soft2:#f2efe9;
+  --ink:#3d4a57; --muted:#6b7784; --kicker:#8aa2ad;
+  --gold:#c0a882; --line:#e4ded3; --pale:#e7dfd1;
+  --good:#4f7a5f; --goodbg:#e8f0ea; --warn:#9a6b1f; --warnbg:#f6eedd; --bad:#9b4b3a; --badbg:#f6e4df;
+  --serif:Georgia,"Times New Roman",serif;
+  --sans:Inter,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;
+}
+@media (prefers-color-scheme: dark){:root{
+  --canvas:#1d232a; --paper:#262e36; --soft:#2d353e; --soft2:#313a44;
+  --ink:#eef0f2; --muted:#aeb7c0; --kicker:#9fb6c0;
+  --gold:#cdb48c; --line:#3a444f; --pale:#4a5560;
+  --good:#8fc0a0; --goodbg:#2b3a31; --warn:#e2b86a; --warnbg:#3d3424; --bad:#e49a87; --badbg:#3d2b27;
+  color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--canvas);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.6}
+.wrap{max-width:880px;margin:0 auto;padding:32px 16px 56px}
+.sheet{background:var(--paper);border-radius:6px;overflow:hidden}
+section{padding:38px clamp(20px,5vw,56px);border-top:1px solid var(--line)}
+h1,h2,h3{font-family:var(--serif);font-weight:400;text-wrap:balance;margin:0}
+h1{font-size:clamp(28px,5vw,38px);line-height:1.15}
+h2{font-size:clamp(22px,3.4vw,28px);line-height:1.2;margin-bottom:6px}
+p{margin:0;max-width:64ch}
+.kicker{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--kicker);font-weight:600;margin-bottom:10px}
+.lede{color:var(--muted);margin-top:8px}
+.mast{background:var(--soft);border-top:0}
+.brandrow{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:30px}
+.wordmark{font-family:var(--serif);font-size:22px}.wordmark span{color:var(--gold)}
+.meta{font-size:13px;color:var(--muted)}
+.score{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:26px}
+@media (max-width:680px){.score{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.sc{background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:14px 16px;min-width:0}
+.sc .lbl{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--kicker);font-weight:600}
+.sc .ba{display:flex;align-items:baseline;gap:8px;margin-top:6px;flex-wrap:wrap}
+.sc .was{font-size:15px;color:var(--muted)}
+.sc .arrow{color:var(--gold)}
+.sc .now{font-family:var(--serif);font-size:28px;line-height:1.1;font-variant-numeric:tabular-nums}
+.sc small{display:block;font-size:12.5px;color:var(--muted);margin-top:4px;line-height:1.4}
+.wins{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:10px}
+.wins li{display:grid;grid-template-columns:20px 1fr;gap:10px;font-size:15.5px}
+.wins li::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--gold);margin-top:9px}
+.tblwrap{overflow-x:auto;margin-top:18px}
+table.mom{width:100%;border-collapse:collapse;font-size:15px;min-width:460px}
+table.mom th,table.mom td{padding:9px 6px;text-align:right;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
+table.mom th{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--kicker);font-weight:600}
+table.mom th:first-child,table.mom td:first-child{text-align:left}
+table.mom td.hi{font-weight:600}
+.up{color:var(--good);font-weight:600}.down{color:var(--bad);font-weight:600}
+.call{margin-top:18px;border-left:3px solid var(--gold);padding:4px 0 4px 14px;font-size:15px;max-width:68ch}
+.note{font-size:13px;color:var(--muted);margin-top:10px}
+.bars{display:grid;gap:9px;margin-top:16px}
+.br{display:grid;grid-template-columns:110px 1fr 40px;gap:10px;align-items:center;font-size:14px}
+.br .track{height:14px;background:var(--pale);border-radius:3px;overflow:hidden}
+.br .fill{height:100%;background:var(--ink)}
+.br .fill.gold{background:var(--gold)}
+.br .v{font-variant-numeric:tabular-nums;color:var(--muted);text-align:right}
+.chip{display:inline-block;font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;padding:3px 8px;border-radius:4px}
+.chip.good{background:var(--goodbg);color:var(--good)}.chip.warn{background:var(--warnbg);color:var(--warn)}
+.done{list-style:none;margin:16px 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:8px 24px}
+.done li{display:grid;grid-template-columns:20px 1fr;gap:8px;font-size:15px}
+.done li::before{content:"✓";color:var(--good);font-weight:700}
+@media (max-width:600px){.done{grid-template-columns:1fr}}
+.task{display:grid;grid-template-columns:110px 1fr;gap:14px;padding:11px 0;border-bottom:1px solid var(--line);font-size:15px;align-items:start}
+.task:last-child{border-bottom:0}
+.task .chip{justify-self:start;margin-top:2px}
+@media (max-width:520px){.task{grid-template-columns:1fr;gap:4px}}
+.sign{margin-top:28px;font-size:15px;color:var(--muted)}.sign strong{color:var(--ink);font-weight:600}
+.foot{text-align:center;font-size:12px;color:var(--muted);margin-top:18px}
+@media print{body{background:#fff}.wrap{padding:0}section{break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="sheet">
+
+<section class="mast">
+  <div class="brandrow">
+    <div class="wordmark">Coral Med <span>Primary Care</span></div>
+    <div class="meta">Weekly Report · Prepared for Dr. Ameer Moussa · Week of December 14, 2026</div>
+  </div>
+  <div class="kicker">Monday to Thursday this week vs last week</div>
+  <h1>A quieter holiday week, and your Google ranking moved up.</h1>
+  <p class="lede">Every number this week, and what it means for the practice.</p>
+
+  <div class="score">
+    <div class="sc"><div class="lbl">Calls from ads</div><div class="ba"><span class="was">11</span><span class="arrow">→</span><span class="now">9</span></div><small>Last week vs this week</small></div>
+    <div class="sc"><div class="lbl">Phone calls answered</div><div class="ba"><span class="was">87%</span><span class="arrow">→</span><span class="now">83%</span></div><small>Last week vs this week</small></div>
+    <div class="sc"><div class="lbl">Average spot on Google</div><div class="ba"><span class="was">#8.2</span><span class="arrow">→</span><span class="now">#7.3</span></div><small>Lower is better</small></div>
+  </div>
+</section>
+
+<section>
+  <div class="kicker">The short version</div>
+  <h2>What this week means for you</h2>
+  <ul class="wins">
+    <li><span><strong>You moved up on Google.</strong> Your average spot went from #8.2 to #7.3 the week the sharper page titles went live. That's the direction we want before January.</span></li>
+    <li><span><strong>Ads brought 9 calls, and each cost more.</strong> Google showed the ads more but fewer people called, which is normal for mid-December. The budget drops to $25 a day tomorrow for the holidays.</span></li>
+    <li><span><strong>Most ad clicks are calls, not website visits.</strong> Of 90 ad clicks, 33 tapped to call and 26 opened your Google listing. Only 27 went to the website.</span></li>
+    <li><span><strong>Mornings and lunch need coverage.</strong> 83% of calls got answered, down from 87%. Only 7 of 15 got answered between 8 and 9, and 34 of 45 at lunch (12 to 2). 9 to noon stayed at 95%.</span></li>
+    <li><span><strong>No new reviews this week.</strong> You're at 88. The review card at checkout is the fastest way to restart them.</span></li>
+  </ul>
+</section>
+
+<section>
+  <div class="kicker">Google Ads</div>
+  <h2>Every number and what it means</h2>
+  <div class="tblwrap"><table class="mom">
+    <tr><th>KPI</th><th>This week</th><th>Last week</th><th style="text-align:left">What it means</th></tr>
+    <tr><td>Calls from ads</td><td class="hi">9</td><td>11</td><td style="text-align:left">A few fewer calls. Mid-December is a slow week for booking</td></tr>
+    <tr><td>Cost per call</td><td class="hi">$25.63</td><td>$18.89</td><td style="text-align:left">Each call cost more. Our goal is still closer to $11</td></tr>
+    <tr><td>Spend</td><td class="hi">$230.68</td><td>$207.83</td><td style="text-align:left">On budget at $40 a day. It drops to $25 a day on Dec 19</td></tr>
+    <tr><td>Times the ad was shown</td><td class="hi">1,966</td><td>1,301</td><td style="text-align:left">More people saw the ads this week</td></tr>
+    <tr><td>Clicks</td><td class="hi">90</td><td>76</td><td style="text-align:left">More taps, but fewer turned into calls</td></tr>
+    <tr><td>Click rate</td><td class="hi">4.58%</td><td>5.84%</td><td style="text-align:left">Still strong for healthcare ads</td></tr>
+    <tr><td>Taps to call</td><td class="hi">33</td><td>n/a</td><td style="text-align:left">The biggest group of clicks. The ads are built to get you on the phone</td></tr>
+    <tr><td>Taps to your Google listing</td><td class="hi">26</td><td>n/a</td><td style="text-align:left">People checking your reviews, hours and directions before calling</td></tr>
+    <tr><td>Clicks to the website</td><td class="hi">27</td><td>n/a</td><td style="text-align:left">We're checking why these don't show in your website numbers. The site side tested fine</td></tr>
+  </table></div>
+  <p class="note">Ads turn off on their own Dec 24-25 and Dec 29 to Jan 1, and come back on Dec 28 and Jan 4.</p>
+</section>
+
+<section>
+  <div class="kicker">Phones</div>
+  <h2>Who got through</h2>
+  <div class="tblwrap"><table class="mom">
+    <tr><th>KPI</th><th>This week</th><th>Last week</th><th style="text-align:left">What it means</th></tr>
+    <tr><td>Calls in</td><td class="hi">204</td><td>215</td><td style="text-align:left">51 a day. About the same as last week</td></tr>
+    <tr><td>Answered</td><td class="hi">170 (83%)</td><td>188 (87%)</td><td style="text-align:left">Down from 87%. More calls slipped through in the morning and at lunch</td></tr>
+    <tr><td>Missed</td><td class="hi">34</td><td>27</td><td style="text-align:left">About 8 a day. Each one is a patient who may call someone else</td></tr>
+    <tr><td>8 to 9 AM answered</td><td class="hi">7 of 15 (47%)</td><td>8 of 10 (80%)</td><td style="text-align:left">The biggest gap this week. 5 calls missed between 8:30 and 9 while you're open</td></tr>
+    <tr><td>9 AM to noon answered</td><td class="hi">76 of 80 (95%)</td><td>87 of 91 (96%)</td><td style="text-align:left">Your busiest hours are still almost fully covered</td></tr>
+    <tr><td>2 to 4 PM answered</td><td class="hi">34 of 40 (85%)</td><td>37 of 47 (79%)</td><td style="text-align:left">Better than last week's 79%</td></tr>
+    <tr><td>4 to 5 PM answered</td><td class="hi">15 of 16 (94%)</td><td>22 of 25 (88%)</td><td style="text-align:left">Strong. This used to be the weakest hour</td></tr>
+    <tr><td>5 to 5:30 PM answered</td><td class="hi">1 of 1</td><td>1 of 1</td><td style="text-align:left">Only one call came in, and it got answered</td></tr>
+    <tr><td>Calls put on hold</td><td class="hi">43</td><td>53</td><td style="text-align:left">Fewer holds than last week</td></tr>
+    <tr><td>Average hold</td><td class="hi">1:26</td><td>1:37</td><td style="text-align:left">Shorter holds. Our goal is under a minute</td></tr>
+  </table></div>
+</section>
+
+<section>
+  <div class="kicker">Website and Google search</div>
+  <h2>How people find you online</h2>
+  <div class="tblwrap"><table class="mom">
+    <tr><th>KPI</th><th>This week</th><th>Last week</th><th style="text-align:left">What it means</th></tr>
+    <tr><td>Website visits</td><td class="hi">46</td><td>64</td><td style="text-align:left">Lower, like most local sites in a holiday week</td></tr>
+    <tr><td>Visits from Google search</td><td class="hi">15</td><td>26</td><td style="text-align:left">Your best visitors. Two out of three actually read the site</td></tr>
+    <tr><td>Visits from ChatGPT and other AI</td><td class="hi">1</td><td>2</td><td style="text-align:left">Small but steady</td></tr>
+    <tr><td>Website call taps</td><td class="hi">1</td><td>0</td><td style="text-align:left">Someone found you on Google search and tapped to call from the site</td></tr>
+    <tr><td>Clicks from Google search</td><td class="hi">5</td><td>9</td><td style="text-align:left">Fewer people searching this week</td></tr>
+    <tr><td>Times you showed up on Google</td><td class="hi">202</td><td>181</td><td style="text-align:left">You showed up more often</td></tr>
+    <tr><td>Average spot on Google</td><td class="hi">#7.3</td><td>#8.2</td><td style="text-align:left">Moved up. The new page titles went live this week</td></tr>
+    <tr><td>Pages in Google</td><td class="hi">24</td><td>23</td><td style="text-align:left">One more page added. We asked Google to refresh the 4 retitled pages</td></tr>
+  </table></div>
+  <p class="note">Google search data runs about two days behind, so both weeks here are Monday to Wednesday.</p>
+</section>
+
+<section>
+  <div class="kicker">Google Business Profile</div>
+  <h2>Your reputation on Google</h2>
+  <div class="tblwrap"><table class="mom">
+    <tr><th>KPI</th><th>This week</th><th>Last week</th><th style="text-align:left">What it means</th></tr>
+    <tr><td>Google reviews</td><td class="hi">88 (5.0)</td><td>88</td><td style="text-align:left">No new reviews this week. The review card at checkout restarts them</td></tr>
+    <tr><td>Reviews answered</td><td class="hi">All</td><td>All</td><td style="text-align:left">Every patient who reviews you sees a reply</td></tr>
+    <tr><td>Google posts</td><td class="hi">1</td><td>1</td><td style="text-align:left">Your holiday hours, so patients know when you're open</td></tr>
+    <tr><td>Holiday hours on Google</td><td class="hi">Set</td><td>n/a</td><td style="text-align:left">Closed Dec 24-25 and Dec 29 to Jan 1, open Dec 28</td></tr>
+  </table></div>
+</section>
+
+<section>
+  <div class="kicker">New patients</div>
+  <h2>The number that ties it all together</h2>
+  <div class="tblwrap"><table class="mom">
+    <tr><th>KPI</th><th>November</th><th>Best before</th><th style="text-align:left">What it means</th></tr>
+    <tr><td>New patients</td><td class="hi">27</td><td>27 (Aug)</td><td style="text-align:left">Tied for your best month since we started</td></tr>
+    <tr><td>Growth spend per new patient</td><td class="hi">about $60</td><td>new</td><td style="text-align:left">Ads plus our fee, divided by every new patient. A starting point, not the true ad number yet</td></tr>
+  </table></div>
+  <p class="call">The true cost per new patient from the ads needs the ads to have their own phone number. Then we match ad callers to new patients each month and give you a real number.</p>
+</section>
+
+<section>
+  <div class="kicker">This week</div>
+  <h2>What we did</h2>
+  <ul class="done">
+    <li>Sharper Google titles live on 4 pages</li>
+    <li>Google asked to refresh those pages</li>
+    <li>Holiday hours set on Google, plus a holiday post</li>
+    <li>Ads set to turn off and on around your holidays</li>
+    <li>Tested your website tracking from an ad click</li>
+    <li>Answered your Edvak and ads questions</li>
+  </ul>
+</section>
+
+<section>
+  <div class="kicker">Next week</div>
+  <h2>What's next</h2>
+  <div>
+    <div class="task"><span class="chip warn">Need you</span><span>OK to give the ads their own phone number. Same menu, nothing changes for the front desk.</span></div>
+    <div class="task"><span class="chip warn">Need you</span><span>A few real office and team photos, and a short video of the practice, for the ads.</span></div>
+    <div class="task"><span class="chip warn">Need you</span><span>Who picks up 8:30 to 9 and over lunch? That&#39;s where calls slipped this week.</span></div>
+    <div class="task"><span class="chip warn">Need you</span><span>The review card at checkout.</span></div>
+    <div class="task"><span class="chip good">We do</span><span>Label every ad link so ad visits show up in your website numbers.</span></div>
+    <div class="task"><span class="chip good">We do</span><span>Swap the weak videos for real practice photos and video once we have them.</span></div>
+    <div class="task"><span class="chip good">We do</span><span>A January plan to fill the schedule when insurance benefits reset.</span></div>
+  </div>
+  <p class="sign">Happy holidays.<br><strong>Danny &amp; Josh</strong>, RunRate Partners</p>
+</section>
+
+</div>
+<p class="foot">Counts only. No patient information is used in this report.</p>
+</div>
+</body>
+</html>
